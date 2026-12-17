@@ -1,102 +1,148 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<title>L U K A FC Overlay</title>
+<title>L U K A FC — Alerts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#ffc83d;--cy:#00e5ff;--bg:rgba(8,12,28,.82)}
+:root{--g1:#fff1b8;--g2:#e7c35a;--g3:#b8892b;--g4:#6e4f12}
 *{box-sizing:border-box}
-html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Tahoma,Arial,sans-serif;color:#fff}
-#brand{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center;background:linear-gradient(135deg,#0a1230,#1a0f3a);
- border:3px solid var(--gold);border-radius:18px;padding:10px 40px;box-shadow:0 0 25px rgba(255,200,61,.45)}
-#brand .club{font-size:44px;font-weight:900;letter-spacing:4px;color:var(--gold);direction:ltr;text-shadow:0 0 14px rgba(255,200,61,.6)}
-#brand .tag{font-size:18px;letter-spacing:6px;color:var(--cy);direction:ltr}
-.box{position:absolute;background:var(--bg);border:2px solid var(--cy);border-radius:16px;padding:14px 20px;min-width:320px;box-shadow:0 0 18px rgba(0,229,255,.3)}
-.box h3{margin:0 0 8px;font-size:20px;color:var(--gold)}
-.box .v{font-size:26px;font-weight:bold;display:flex;align-items:center;gap:10px}
-.box img{width:44px;height:44px;border-radius:50%}
-#follow{top:30px;left:30px}
-#gift{top:140px;left:30px}
-#top{top:30px;right:30px;width:350px}
-#top div{font-size:22px;padding:4px 0;display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12)}
-#top b{color:var(--cy)}
-#alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);text-align:center;
- background:linear-gradient(135deg,#0a1230,#2a0f4a);border:5px solid var(--gold);border-radius:30px;padding:40px 90px;
- box-shadow:0 0 70px var(--gold);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
-#alert.show{transform:translate(-50%,-50%) scale(1)}
-#alert .club{font-size:34px;letter-spacing:8px;color:var(--cy);direction:ltr}
-#alert .big{font-size:78px;font-weight:900;color:var(--gold)}
-#alert .name{font-size:66px;margin:10px 0}
-#alert .sub{font-size:34px;opacity:.9}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Cairo,Montserrat,Tahoma,sans-serif;color:#fff}
+.gold{background:linear-gradient(180deg,var(--g1),var(--g2) 45%,var(--g3) 80%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent}
+#hud{position:absolute;width:440px;display:flex;flex-direction:column;gap:12px}
+#hud.tl{top:36px;left:36px;transform-origin:top left}
+#hud.tr{top:36px;right:36px;transform-origin:top right}
+#hud.bl{bottom:36px;left:36px;transform-origin:bottom left}
+#hud.br{bottom:36px;right:36px;transform-origin:bottom right}
+.brand{display:flex;align-items:center;gap:12px;padding:0 4px;direction:ltr}
+.brand b{font:800 26px Montserrat,sans-serif;letter-spacing:9px;filter:drop-shadow(0 0 8px rgba(231,195,90,.55))}
+.brand i{flex:1;height:2px;background:linear-gradient(90deg,var(--g2),transparent);opacity:.8;animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.3}}
+.p{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:12px 18px 12px 22px;border-radius:14px;
+ background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),rgba(6,6,6,.5);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ border:1px solid rgba(231,195,90,.42);
+ box-shadow:0 8px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),0 0 16px rgba(231,195,90,.1);
+ animation:in .8s cubic-bezier(.2,.8,.2,1) backwards}
+#hud.tr .p,#hud.br .p{animation-name:inr}
+.p:nth-of-type(2){animation-delay:.15s}.p:nth-of-type(3){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+@keyframes inr{from{opacity:0;transform:translateX(30px)}}
+.p::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--g1),var(--g3),var(--g4))}
+.p::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,236,160,.38),transparent);transform:skewX(-20deg);opacity:0}
+.p.flash{animation:flash 1.6s ease}
+.p.flash::after{opacity:1;animation:sweep 1.3s ease}
+@keyframes flash{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 16px rgba(231,195,90,.1)}30%{box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 38px rgba(231,195,90,.65)}}
+@keyframes sweep{to{left:130%}}
+.ic{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden;
+ background:radial-gradient(circle at 30% 25%,#3a2e10,#0b0b0b);border:2px solid var(--g2);box-shadow:0 0 12px rgba(231,195,90,.4)}
+.ic img{width:100%;height:100%;object-fit:cover}
+.tx{min-width:0;flex:1}
+.lbl{font:800 11px Montserrat,sans-serif;letter-spacing:3.5px;color:var(--g2);opacity:.9;direction:ltr}
+.nm{font:800 25px/1.25 Cairo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.sub{font:600 15px Cairo,sans-serif;color:var(--g1);opacity:.9}
+.cnt{flex:none;font:800 26px Montserrat,sans-serif;direction:ltr}
+.cnt.bump{animation:bump .4s ease}
+@keyframes bump{50%{transform:scale(1.25)}}
+#toast{position:absolute;top:0;left:calc(100% + 18px);min-width:380px;padding:16px 28px;border-radius:16px;text-align:center;
+ background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(6,6,6,.62);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--g2);
+ box-shadow:0 0 34px rgba(231,195,90,.5),inset 0 1px 0 rgba(255,255,255,.2);
+ opacity:0;transform:translateX(-40px) scale(.96);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#hud.tr #toast,#hud.br #toast{left:auto;right:calc(100% + 18px);transform:translateX(40px) scale(.96)}
+#toast.show{opacity:1;transform:none}
+#toast .k{font:800 13px Montserrat,sans-serif;letter-spacing:5px;color:var(--g2);direction:ltr}
+#toast .n{font:800 38px/1.3 Cairo,sans-serif}
+#toast .s{font:600 18px Cairo,sans-serif;color:var(--g1)}
 </style>
 </head>
 <body>
-<div id="brand"><div class="club">L U K A &nbsp;FC</div><div class="tag">P R O &nbsp;C L U B S</div></div>
-<div class="box" id="follow"><h3>آخر متابع</h3><div class="v" id="fv">—</div></div>
-<div class="box" id="gift"><h3>آخر هدية</h3><div class="v" id="gv">—</div></div>
-<div class="box" id="top"><h3>🔥 أكثر تكبيس</h3><span id="tl"></span></div>
-<div id="alert"><div class="club">L U K A &nbsp;FC</div><div class="big">⚽ ١٠٠٠ تكبيسة ⚽</div><div class="name" id="an"></div><div class="sub" id="as"></div></div>
+<div id="hud">
+  <div class="brand"><b class="gold">L U K A &nbsp;FC</b><i></i></div>
+  <div class="p" id="fol"><div class="ic" id="fi">👤</div><div class="tx"><div class="lbl">LATEST FOLLOWER</div><div class="nm" id="fn" dir="auto">—</div></div></div>
+  <div class="p" id="gif"><div class="ic" id="gi">🎁</div><div class="tx"><div class="lbl">LATEST GIFT</div><div class="nm" id="gn" dir="auto">—</div><div class="sub" id="gs"></div></div></div>
+  <div class="p" id="top"><div class="ic">👑</div><div class="tx"><div class="lbl">TOP LIKER</div><div class="nm" id="tn" dir="auto">—</div></div><div class="cnt gold" id="tc">0</div></div>
+  <div id="toast"><div class="k" id="tk"></div><div class="n gold" id="tnm" dir="auto"></div><div class="s" id="ts"></div></div>
+</div>
 
 <script>
+// pos: tl أعلى يسار، tr أعلى يمين، bl أسفل يسار، br أسفل يمين
+// مثال بالرابط: ?pos=br&scale=0.8
 const CFG = {
   ws: 'ws://localhost:21213/',
-  step: 1000,
-  alertSeconds: 7,
-  soundUrl: '',
-  topCount: 5
+  pos: 'tl', scale: 1,
+  milestone: 1000,
+  toastSeconds: 5,
+  sound: true
 };
-const likes = {}, reached = {}, queue = [];
-let busy = false;
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const nm = d => d.nickname || d.uniqueId || 'مجهول';
-const pic = d => d.profilePictureUrl ? `<img src="${esc(d.profilePictureUrl)}">` : '';
+const Q = new URLSearchParams(location.search);
+const hud = document.getElementById('hud');
+hud.className = Q.get('pos') || CFG.pos;
+hud.style.transform = 'scale(' + (parseFloat(Q.get('scale')) || CFG.scale) + ')';
 
-function beep(){
-  if (CFG.soundUrl) { new Audio(CFG.soundUrl).play().catch(()=>{}); return; }
+const $ = id => document.getElementById(id);
+const nm = d => d.nickname || d.uniqueId || 'Unknown';
+const icon = (el, url, fb) => { el.textContent = ''; if (url) { const i = new Image(); i.src = url; el.appendChild(i); } else el.textContent = fb; };
+function flash(id){ const e = $(id); e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); }
+
+function chime(){
+  if (!CFG.sound) return;
   try{
     const c = new (window.AudioContext||window.webkitAudioContext)();
-    [523,659,784,1047].forEach((f,i)=>{
+    [659,988].forEach((f,i)=>{
       const o=c.createOscillator(), g=c.createGain();
-      o.frequency.value=f; o.type='triangle';
-      g.gain.setValueAtTime(.3,c.currentTime+i*.15);
-      g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.15+.4);
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,c.currentTime+i*.18);
+      g.gain.exponentialRampToValueAtTime(.18,c.currentTime+i*.18+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.18+.9);
       o.connect(g); g.connect(c.destination);
-      o.start(c.currentTime+i*.15); o.stop(c.currentTime+i*.15+.4);
+      o.start(c.currentTime+i*.18); o.stop(c.currentTime+i*.18+.9);
     });
   }catch(e){}
 }
-function runQueue(){
+
+const queue = []; let busy = false;
+function toast(kind, name, sub){ queue.push({kind,name,sub}); next(); }
+function next(){
   if (busy || !queue.length) return;
   busy = true;
   const q = queue.shift();
-  $('an').textContent = q.name;
-  $('as').textContent = 'وصل ' + q.total + ' تكبيسة!';
-  $('alert').classList.add('show');
-  beep();
-  setTimeout(()=>{ $('alert').classList.remove('show'); setTimeout(()=>{busy=false;runQueue();},600); }, CFG.alertSeconds*1000);
+  $('tk').textContent = q.kind; $('tnm').textContent = q.name; $('ts').textContent = q.sub || '';
+  $('toast').classList.add('show'); chime();
+  setTimeout(()=>{ $('toast').classList.remove('show'); setTimeout(()=>{ busy=false; next(); }, 700); }, CFG.toastSeconds*1000);
 }
-function renderTop(){
-  const arr = Object.values(likes).sort((a,b)=>b.n-a.n).slice(0,CFG.topCount);
-  $('tl').innerHTML = arr.map(v=>`<div><span>${esc(v.name)}</span><b>${v.n}</b></div>`).join('');
-}
+
+const likes = {}, hit = {};
+let topId = null;
 function onLike(d){
   const id = d.uniqueId || nm(d);
   const u = likes[id] || (likes[id] = {name:nm(d), n:0});
   u.name = nm(d); u.n += Number(d.likeCount) || 1;
-  const lvl = Math.floor(u.n / CFG.step);
-  if (lvl > (reached[id]||0)) { reached[id] = lvl; queue.push({name:u.name, total:lvl*CFG.step}); runQueue(); }
-  renderTop();
+  if (CFG.milestone) {
+    const lvl = Math.floor(u.n / CFG.milestone);
+    if (lvl > (hit[id]||0)) { hit[id] = lvl; toast('★ MILESTONE ★', u.name, (lvl*CFG.milestone).toLocaleString('en') + ' LIKES'); }
+  }
+  let best = null;
+  for (const k in likes) if (!best || likes[k].n > likes[best].n) best = k;
+  const b = likes[best];
+  $('tn').textContent = b.name;
+  const c = $('tc'); c.textContent = b.n.toLocaleString('en');
+  c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  if (best !== topId) { topId = best; flash('top'); }
 }
-function onFollow(d){ $('fv').innerHTML = pic(d) + esc(nm(d)); }
+function onFollow(d){
+  $('fn').textContent = nm(d); icon($('fi'), d.profilePictureUrl, '👤'); flash('fol');
+  toast('NEW FOLLOWER', nm(d), 'Welcome to L U K A FC');
+}
 function onGift(d){
-  const n = d.repeatCount > 1 ? ' ×' + d.repeatCount : '';
-  const g = d.giftPictureUrl ? `<img src="${esc(d.giftPictureUrl)}" style="border-radius:8px">` : '🎁';
-  $('gv').innerHTML = g + `<span>${esc(nm(d))}<br><small style="font-size:18px;opacity:.8">${esc(d.giftName||'')}${n}</small></span>`;
+  const x = d.repeatCount > 1 ? ' ×' + d.repeatCount : '';
+  $('gn').textContent = nm(d); $('gs').textContent = (d.giftName || '') + x;
+  icon($('gi'), d.giftPictureUrl, '🎁'); flash('gif');
+  toast('NEW GIFT', nm(d), (d.giftName || 'Gift') + x);
 }
 function handle(m){
   const d = m.data || m;
-  if (m.event==='like') onLike(d); else if (m.event==='follow') onFollow(d); else if (m.event==='gift') onGift(d);
+  if (m.event === 'like') onLike(d); else if (m.event === 'follow') onFollow(d); else if (m.event === 'gift') onGift(d);
 }
 function connect(){
   const s = new WebSocket(CFG.ws);
@@ -105,12 +151,14 @@ function connect(){
   s.onerror = () => s.close();
 }
 connect();
+
+// اختبار: اضغط T بالمتصفح
 document.addEventListener('keydown', e => {
-  if (e.key.toLowerCase()==='t') {
-    handle({event:'like', data:{uniqueId:'t1', nickname:'اختبار', likeCount:1000}});
-    handle({event:'follow', data:{nickname:'متابع جديد'}});
-    handle({event:'gift', data:{nickname:'مهدي', giftName:'Rose', repeatCount:5}});
-  }
+  if (e.key.toLowerCase() !== 't') return;
+  handle({event:'like', data:{uniqueId:'b', nickname:'نورة', likeCount:420}});
+  handle({event:'like', data:{uniqueId:'a', nickname:'سلطان', likeCount:1000}});
+  handle({event:'follow', data:{nickname:'متابع جديد'}});
+  handle({event:'gift', data:{nickname:'مهدي', giftName:'Rose', repeatCount:5}});
 });
 </script>
 </body>
