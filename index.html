@@ -1,55 +1,117 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<title>LUKA Live Overlay</title>
-<meta name="claude:search" content="Gaming-style live stream overlay preview for the LUKA club on TikTok LIVE Studio playing FC 27. Shows a LUKA logo badge, the latest follower alert, and cards for top likes and top gifts in neon violet, magenta and cyan.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>L U K A FC Overlay</title>
 <style>
-:root{--bg:#0a0714;--panel:#150f2b;--violet:#7c3cff;--pink:#ff2e88;--cyan:#29e1ff;--text:#f3efff;--mute:#a79ccf;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--gold:#ffc83d;--cy:#00e5ff;--bg:rgba(8,12,28,.82)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif}
-body{padding:12px}
-.stage{position:relative;width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:
- linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.08) 49.7% 50.3%,transparent 50.3%),
- radial-gradient(circle at 50% 50%,transparent 0 9%,rgba(255,255,255,.08) 9.3% 9.8%,transparent 10%),
- linear-gradient(180deg,#0e3d2a,#0b2c20);container-type:inline-size}
-.logo{position:absolute;top:3cqw;right:3cqw;display:flex;align-items:center;gap:1.4cqw;padding:1cqw 2.6cqw 1cqw 2cqw;background:linear-gradient(100deg,var(--violet),var(--pink));clip-path:polygon(0 0,100% 0,100% 100%,6% 100%);font-family:Orbitron,sans-serif;font-weight:800;font-size:3.2cqw;letter-spacing:.3cqw}
-.logo small{font-family:Cairo;font-weight:700;font-size:1.5cqw;letter-spacing:0;background:rgba(0,0,0,.35);padding:.3cqw 1cqw;border-radius:99px}
-.live{position:absolute;top:3.4cqw;left:3cqw;display:flex;align-items:center;gap:.8cqw;font-size:1.6cqw;font-weight:700;background:rgba(10,7,20,.8);padding:.6cqw 1.4cqw;border-radius:99px}
-.live i{width:1cqw;height:1cqw;border-radius:50%;background:#ff3b3b;animation:p 1.2s infinite}
-@keyframes p{50%{opacity:.25}}
-.cards{position:absolute;bottom:3cqw;right:3cqw;width:40cqw;display:flex;flex-direction:column;gap:1cqw}
-.card{display:flex;align-items:center;gap:1.4cqw;background:rgba(21,15,43,.92);border-right:.5cqw solid var(--c);padding:1cqw 1.6cqw;clip-path:polygon(0 0,100% 0,100% 100%,4% 100%,0 80%)}
-.card svg{width:3.2cqw;height:3.2cqw;flex:none;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lbl{font-size:1.4cqw;color:var(--mute);line-height:1.2}
-.nm{font-size:2cqw;font-weight:700;line-height:1.2}
-.val{margin-right:auto;font-family:Orbitron,sans-serif;font-weight:800;font-size:2.2cqw;color:var(--c)}
-.alert{position:absolute;top:12cqw;left:3cqw;display:flex;align-items:center;gap:1.4cqw;background:rgba(21,15,43,.95);border:1px solid var(--cyan);padding:1.2cqw 2cqw;clip-path:polygon(0 0,100% 0,100% 70%,94% 100%,0 100%);transform:translateX(-120%);opacity:0}
-.alert.on{animation:in 5s ease forwards}
-@keyframes in{0%{transform:translateX(-120%);opacity:0}10%,80%{transform:none;opacity:1}100%{transform:translateX(-120%);opacity:0}}
-.alert b{font-size:2.2cqw}
-.alert span{font-size:1.4cqw;color:var(--cyan)}
-.cam{position:absolute;bottom:3cqw;left:3cqw;width:24cqw;aspect-ratio:16/10;border:1px dashed var(--violet);display:flex;align-items:center;justify-content:center;font-size:1.5cqw;color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Tahoma,Arial,sans-serif;color:#fff}
+#brand{position:absolute;top:20px;left:50%;transform:translateX(-50%);text-align:center;background:linear-gradient(135deg,#0a1230,#1a0f3a);
+ border:3px solid var(--gold);border-radius:18px;padding:10px 40px;box-shadow:0 0 25px rgba(255,200,61,.45)}
+#brand .club{font-size:44px;font-weight:900;letter-spacing:4px;color:var(--gold);direction:ltr;text-shadow:0 0 14px rgba(255,200,61,.6)}
+#brand .tag{font-size:18px;letter-spacing:6px;color:var(--cy);direction:ltr}
+.box{position:absolute;background:var(--bg);border:2px solid var(--cy);border-radius:16px;padding:14px 20px;min-width:320px;box-shadow:0 0 18px rgba(0,229,255,.3)}
+.box h3{margin:0 0 8px;font-size:20px;color:var(--gold)}
+.box .v{font-size:26px;font-weight:bold;display:flex;align-items:center;gap:10px}
+.box img{width:44px;height:44px;border-radius:50%}
+#follow{top:30px;left:30px}
+#gift{top:140px;left:30px}
+#top{top:30px;right:30px;width:350px}
+#top div{font-size:22px;padding:4px 0;display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12)}
+#top b{color:var(--cy)}
+#alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);text-align:center;
+ background:linear-gradient(135deg,#0a1230,#2a0f4a);border:5px solid var(--gold);border-radius:30px;padding:40px 90px;
+ box-shadow:0 0 70px var(--gold);transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#alert.show{transform:translate(-50%,-50%) scale(1)}
+#alert .club{font-size:34px;letter-spacing:8px;color:var(--cy);direction:ltr}
+#alert .big{font-size:78px;font-weight:900;color:var(--gold)}
+#alert .name{font-size:66px;margin:10px 0}
+#alert .sub{font-size:34px;opacity:.9}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="logo">LUKA <small>FC 27</small></div>
-  <div class="live"><i></i>LIVE</div>
-  <div class="alert" id="alert"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#29e1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg><div><span>متابع جديد</span><br><b id="an">sara_77</b></div></div>
-  <div class="cards">
-    <div class="card" style="--c:#29e1ff"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg><div><div class="lbl">آخر متابع</div><div class="nm" id="f">sara_77</div></div></div>
-    <div class="card" style="--c:#ff2e88"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg><div><div class="lbl">أكثر لايكات</div><div class="nm" id="l">abu_fahad</div></div><div class="val" id="lv">1240</div></div>
-    <div class="card" style="--c:#a98bff"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M12 8C9 8 8 4 10.500 4 12.500 4 12 8 12 8zM12 8c3 0 4-4 1.500-4C11.500 4 12 8 12 8z"/></svg><div><div class="lbl">أكثر هدايا</div><div class="nm" id="g">noura_k</div></div><div class="val" id="gv">85</div></div>
-  </div>
-</div>
+<div id="brand"><div class="club">L U K A &nbsp;FC</div><div class="tag">P R O &nbsp;C L U B S</div></div>
+<div class="box" id="follow"><h3>آخر متابع</h3><div class="v" id="fv">—</div></div>
+<div class="box" id="gift"><h3>آخر هدية</h3><div class="v" id="gv">—</div></div>
+<div class="box" id="top"><h3>🔥 أكثر تكبيس</h3><span id="tl"></span></div>
+<div id="alert"><div class="club">L U K A &nbsp;FC</div><div class="big">⚽ ١٠٠٠ تكبيسة ⚽</div><div class="name" id="an"></div><div class="sub" id="as"></div></div>
+
 <script>
-var N=['sara_77','abu_fahad','noura_k','khalid_fc','mody_9','lina.gg'],i=0;
-function show(){var a=document.getElementById('alert'),n=N[i++%N.length];document.getElementById('an').textContent=n;document.getElementById('f').textContent=n;a.classList.remove('on');void a.offsetWidth;a.classList.add('on');var l=document.getElementById('lv');l.textContent=Number(l.textContent)+Math.floor(Math.random()*40+5)}
-show();setInterval(show,7000);
+const CFG = {
+  ws: 'ws://localhost:21213/',
+  step: 1000,
+  alertSeconds: 7,
+  soundUrl: '',
+  topCount: 5
+};
+const likes = {}, reached = {}, queue = [];
+let busy = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm = d => d.nickname || d.uniqueId || 'مجهول';
+const pic = d => d.profilePictureUrl ? `<img src="${esc(d.profilePictureUrl)}">` : '';
+
+function beep(){
+  if (CFG.soundUrl) { new Audio(CFG.soundUrl).play().catch(()=>{}); return; }
+  try{
+    const c = new (window.AudioContext||window.webkitAudioContext)();
+    [523,659,784,1047].forEach((f,i)=>{
+      const o=c.createOscillator(), g=c.createGain();
+      o.frequency.value=f; o.type='triangle';
+      g.gain.setValueAtTime(.3,c.currentTime+i*.15);
+      g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.15+.4);
+      o.connect(g); g.connect(c.destination);
+      o.start(c.currentTime+i*.15); o.stop(c.currentTime+i*.15+.4);
+    });
+  }catch(e){}
+}
+function runQueue(){
+  if (busy || !queue.length) return;
+  busy = true;
+  const q = queue.shift();
+  $('an').textContent = q.name;
+  $('as').textContent = 'وصل ' + q.total + ' تكبيسة!';
+  $('alert').classList.add('show');
+  beep();
+  setTimeout(()=>{ $('alert').classList.remove('show'); setTimeout(()=>{busy=false;runQueue();},600); }, CFG.alertSeconds*1000);
+}
+function renderTop(){
+  const arr = Object.values(likes).sort((a,b)=>b.n-a.n).slice(0,CFG.topCount);
+  $('tl').innerHTML = arr.map(v=>`<div><span>${esc(v.name)}</span><b>${v.n}</b></div>`).join('');
+}
+function onLike(d){
+  const id = d.uniqueId || nm(d);
+  const u = likes[id] || (likes[id] = {name:nm(d), n:0});
+  u.name = nm(d); u.n += Number(d.likeCount) || 1;
+  const lvl = Math.floor(u.n / CFG.step);
+  if (lvl > (reached[id]||0)) { reached[id] = lvl; queue.push({name:u.name, total:lvl*CFG.step}); runQueue(); }
+  renderTop();
+}
+function onFollow(d){ $('fv').innerHTML = pic(d) + esc(nm(d)); }
+function onGift(d){
+  const n = d.repeatCount > 1 ? ' ×' + d.repeatCount : '';
+  const g = d.giftPictureUrl ? `<img src="${esc(d.giftPictureUrl)}" style="border-radius:8px">` : '🎁';
+  $('gv').innerHTML = g + `<span>${esc(nm(d))}<br><small style="font-size:18px;opacity:.8">${esc(d.giftName||'')}${n}</small></span>`;
+}
+function handle(m){
+  const d = m.data || m;
+  if (m.event==='like') onLike(d); else if (m.event==='follow') onFollow(d); else if (m.event==='gift') onGift(d);
+}
+function connect(){
+  const s = new WebSocket(CFG.ws);
+  s.onmessage = e => { try{ handle(JSON.parse(e.data)); }catch(err){} };
+  s.onclose = () => setTimeout(connect, 3000);
+  s.onerror = () => s.close();
+}
+connect();
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase()==='t') {
+    handle({event:'like', data:{uniqueId:'t1', nickname:'اختبار', likeCount:1000}});
+    handle({event:'follow', data:{nickname:'متابع جديد'}});
+    handle({event:'gift', data:{nickname:'مهدي', giftName:'Rose', repeatCount:5}});
+  }
+});
 </script>
 </body>
 </html>
